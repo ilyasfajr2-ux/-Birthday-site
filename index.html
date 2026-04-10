@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Eman 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  background: linear-gradient(to bottom, #ffd6e0, #fff);
+  overflow-x: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  color: #ff4d6d;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Sections */
+.section {
+  height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.active {
+  display: flex;
+  animation: fade 1s ease;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 40px;
+}
+
+img {
+  width: 220px;
+  border-radius: 20px;
+  margin: 15px;
+}
+
+/* Letter box */
+.letter {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 300px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  font-size: 15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<script>
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (10 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+<!-- SCREEN 1 -->
+<div class="section active" id="s1">
+  <h1>Hey Eman 👉🏻👈🏻 💖</h1>
+  <p>I made something just for you...</p>
+  <button onclick="next(1)">Tap me ✨</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="section" id="s2">
+  <h1>You matter 💕</h1>
+  <p>You are not just my best friend...</p>
+  <p>You are my comfort, my safe place 🌸</p>
+  <button onclick="next(2)">Next 💫</button>
+</div>
+
+<!-- SCREEN 3 IMAGE -->
+<div class="section" id="s3">
+  <h1>My favorite person 💖</h1>
+  <img src="https://ibb.co/SXkVdqJV.jpg">
+  <button onclick="next(3)">Next 💌</button>
+</div>
+
+<!-- SCREEN 4 LETTER -->
+<div class="section" id="s4">
+  <h1>A letter for you 💌</h1>
+  <div class="letter">
+    My dearest Eman 💖<br><br>
+
+    Distance may keep us apart physically,  
+    but not a single day passes where I don’t feel you close to my heart. 🌙  
+
+    You are the softest part of my life,  
+    the calm in my chaos,  
+    and the smile I never want to lose.  
+
+    I wish I could hug you today…  
+    but until then, this little surprise holds all my love for you 🤍  
+
+    No matter what happens,  
+    I’m always yours — your person, your home 💫  
+
+    Happy Birthday my love 💕
+  </div>
+  <button onclick="next(4)">Final Surprise 🎁</button>
+</div>
+
+<!-- FINAL -->
+<div class="section" id="s5">
+  <h1>HAPPY BIRTHDAY 🎂💖</h1>
+  <p>You deserve all the happiness in the world ✨</p>
+  <p>I love you forever ♾️</p>
+</div>
+
+<script>
+function next(n) {
+  document.getElementById("s"+n).classList.remove("active");
+  document.getElementById("s"+(n+1)).classList.add("active");
+}
+</script>
+
+</body>
+</html>
